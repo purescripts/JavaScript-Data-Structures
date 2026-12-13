@@ -55,7 +55,7 @@ const next = queue.dequeue(); // string | undefined
 | `Trie` | `add(word)`, `has(word)`, `startsWith(prefix)`, `size` |
 | `Graph` | `addVertex(vertex)`, `hasVertex(vertex)`, `removeVertex(vertex)`, `addEdge(a, b)`, `hasEdge(a, b)`, `removeEdge(a, b)`, `neighbors(vertex)`, `size` |
 
-- `LinkedList.printList()` and the three tree traversals return arrays. The original browser scripts also write these values to the document.
+- `LinkedList.printList()` and the three tree traversals return arrays.
 - `LinkedList.addOrder()` inserts into an already sorted list. The binary search tree accepts duplicates and places them on the left.
 - Stack, queue, deque, and heap insertion methods return the new size. Their removal and peek methods return `undefined` when empty.
 - The heap defaults to JavaScript's relational ordering. A custom comparator should return a negative number, zero, or a positive number for lower, equal, or higher priority order respectively.

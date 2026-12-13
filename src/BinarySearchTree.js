@@ -1,3 +1,5 @@
+'use strict';
+
 /*****************************************
  * Data Structures: Binary Search Tree
  * Author:Michael Mariano
@@ -45,8 +47,6 @@ function traverseTree(root, order) {
 		var node = entry[0];
 		if (entry[1]) {
 			values.push(node.value);
-			if (typeof document !== 'undefined')
-				document.write(node.value + ', ');
 			continue;
 		}
 		if (order === 'post') stack.push([node, true]);
@@ -70,5 +70,4 @@ BinarySearchTree.prototype.postOrder = function() {
 	return traverseTree(this.root, 'post');
 };
 
-if (typeof module !== 'undefined' && module.exports)
-	module.exports = BinarySearchTree;
+module.exports = BinarySearchTree;

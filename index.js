@@ -1,7 +1,7 @@
 'use strict';
 
-exports.LinkedList = require('./WebContent/LinkedList.js');
-exports.BinarySearchTree = require('./WebContent/BinarySearchTree.js');
+exports.LinkedList = require('./src/LinkedList.js');
+exports.BinarySearchTree = require('./src/BinarySearchTree.js');
 exports.Stack = require('./src/Stack.js');
 exports.Queue = require('./src/Queue.js');
 exports.Deque = require('./src/Deque.js');

@@ -1,3 +1,5 @@
+'use strict';
+
 /*****************************************
  * Data Structures: Singly LinkedList
  * Author:Michael Mariano
@@ -161,12 +163,9 @@ LinkedList.prototype.printList = function(){
 	var values = [];
 	while(n){
 		values.push(n.value);
-		if(typeof document !== 'undefined')
-			document.write(n.value+", ");
 		n=n.next;
 	}
 	return values;
 };
 
-if(typeof module !== 'undefined' && module.exports)
-	module.exports = LinkedList;
+module.exports = LinkedList;
