@@ -4,11 +4,15 @@ Nine JavaScript data structures for Node.js 18 and later, with no runtime depend
 
 ## Install
 
-Build and install a local npm tarball from this checkout.
+```sh
+npm install @purescripts/data-structures
+```
+
+To install from a source checkout, run `npm pack` there and install the generated tarball.
 
 ```sh
 npm pack
-npm install /path/to/purescripts-data-structures-1.0.0.tgz
+npm install /path/to/purescripts-data-structures-1.1.0.tgz
 ```
 
 ## Use
