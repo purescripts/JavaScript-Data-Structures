@@ -59,7 +59,7 @@ LinkedList.prototype.remove = function(val){
  */
 LinkedList.prototype.removeIdx = function(idx){
 	var n = this.head; var pos=0;
-	if(idx < 0)
+	if(n === null || idx < 0)
 		return -1;
 	if(idx == pos){
 		this.head=n.next;
@@ -158,8 +158,15 @@ LinkedList.prototype.size = function(){
 
 LinkedList.prototype.printList = function(){
 	var n = this.head;
+	var values = [];
 	while(n){
-		document.write(n.value+", ");
+		values.push(n.value);
+		if(typeof document !== 'undefined')
+			document.write(n.value+", ");
 		n=n.next;
 	}
+	return values;
 };
+
+if(typeof module !== 'undefined' && module.exports)
+	module.exports = LinkedList;
