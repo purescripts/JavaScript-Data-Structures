@@ -8,3 +8,4 @@ exports.Deque = require('./src/Deque.js');
 exports.MinHeap = require('./src/MinHeap.js');
 exports.Trie = require('./src/Trie.js');
 exports.Graph = require('./src/Graph.js');
+exports.UnionFind = require('./src/UnionFind.js');

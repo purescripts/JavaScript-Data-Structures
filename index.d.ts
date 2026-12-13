@@ -87,3 +87,13 @@ export class Graph<T = unknown> {
   removeEdge(left: T, right: T): boolean;
   neighbors(vertex: T): T[];
 }
+
+export class UnionFind<T = unknown> {
+  readonly size: number;
+  readonly componentCount: number;
+  add(value: T): boolean;
+  has(value: T): boolean;
+  find(value: T): T | undefined;
+  connected(left: T, right: T): boolean;
+  union(left: T, right: T): boolean;
+}

@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { LinkedList, BinarySearchTree, Stack, Queue, Deque, MinHeap, Trie, Graph } = require('..');
+const { LinkedList, BinarySearchTree, Stack, Queue, Deque, MinHeap, Trie, Graph, UnionFind } = require('..');
 
 test('linked list keeps sorted insertions and handles empty removals', () => {
   const list = new LinkedList();
@@ -121,4 +121,36 @@ test('graph keeps undirected edges consistent when vertices are removed', () => 
   assert.equal(graph.hasVertex('a'), false);
   assert.deepEqual(graph.neighbors('b'), []);
   assert.equal(graph.size, 1);
+});
+
+test('union-find tracks transitive connections and counts distinct groups', () => {
+  const groups = new UnionFind();
+  assert.equal(groups.componentCount, 0);
+  assert.equal(groups.find('missing'), undefined);
+  assert.equal(groups.connected('missing', 'missing'), false);
+
+  assert.equal(groups.add('a'), true);
+  assert.equal(groups.add('a'), false);
+  assert.equal(groups.union('b', 'c'), true);
+  assert.equal(groups.connected('a', 'c'), false);
+  assert.equal(groups.componentCount, 2);
+  assert.equal(groups.union('a', 'b'), true);
+  assert.equal(groups.union('c', 'a'), false);
+  assert.equal(groups.connected('a', 'c'), true);
+  assert.equal(groups.find('a'), groups.find('c'));
+  assert.equal(groups.size, 3);
+  assert.equal(groups.componentCount, 1);
+});
+
+test('union-find accepts arbitrary Map keys, including undefined and NaN', () => {
+  const groups = new UnionFind();
+  const object = {};
+  assert.equal(groups.union(undefined, NaN), true);
+  assert.equal(groups.union(object, NaN), true);
+  assert.equal(groups.union(NaN, NaN), false);
+  assert.equal(groups.connected(object, undefined), true);
+  assert.equal(groups.connected({}, undefined), false);
+  assert.equal(groups.has(undefined), true);
+  assert.equal(groups.size, 3);
+  assert.equal(groups.componentCount, 1);
 });
